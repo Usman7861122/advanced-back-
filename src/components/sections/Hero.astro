@@ -9,26 +9,30 @@ const facts = [
 ];
 ---
 <section class="relative isolate overflow-hidden bg-gradient-to-br from-abyss via-deep to-abyss">
-  <video
-    id="hero-video"
-    class="absolute inset-0 -z-20 h-full w-full origin-center scale-[1.07] object-cover"
-    style="opacity:0;transition:opacity 1.4s ease"
-    autoplay muted loop playsinline preload="auto" disablepictureinpicture
-    aria-hidden="true"
-  >
-    <source src={img.heroVideo} type="video/mp4" />
-  </video>
-  <div class="absolute inset-0 -z-10 bg-abyss/40"></div>
-  <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-abyss/70 to-transparent"></div>
+  <!-- Phones: a clear video on top, text underneath. md and up: video behind the text. -->
+  <div class="relative aspect-[16/10] w-full overflow-hidden md:absolute md:inset-0 md:-z-20 md:aspect-auto">
+    <video
+      id="hero-video"
+      class="h-full w-full origin-center object-cover md:scale-[1.07]"
+      style="opacity:0;transition:opacity 1.4s ease"
+      autoplay muted loop playsinline preload="auto" disablepictureinpicture
+      poster={img.heroPoster}
+      aria-hidden="true"
+    >
+      <source src={img.heroVideo} type="video/mp4" />
+    </video>
+  </div>
+  <div class="absolute inset-0 -z-10 hidden bg-abyss/40 md:block"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-gradient-to-t from-abyss/70 to-transparent md:block"></div>
 
   <AnimatedHero client:load />
 
-  <div class="absolute inset-x-0 bottom-0 z-10">
-    <div class="mx-auto grid max-w-7xl gap-3 px-5 pb-6 sm:grid-cols-3">
+  <div class="relative z-10 md:absolute md:inset-x-0 md:bottom-0">
+    <div class="mx-auto grid max-w-7xl grid-cols-3 gap-2 px-5 pb-8 sm:gap-3 md:pb-6">
       {facts.map((f, i) => (
-        <div class="reveal rounded-2xl border border-white/15 bg-white/10 px-5 py-4 text-white backdrop-blur-md transition hover:-translate-y-1 hover:bg-white/15" style={`--d:${900 + i * 120}ms`}>
-          <div class="font-display text-3xl font-semibold text-sky">{f.k}</div>
-          <div class="text-sm text-white/80">{f.v}</div>
+        <div class="reveal rounded-2xl border border-white/15 bg-white/10 px-3 py-3 text-white sm:px-5 sm:py-4 backdrop-blur-md transition hover:-translate-y-1 hover:bg-white/15" style={`--d:${900 + i * 120}ms`}>
+          <div class="font-display text-lg font-semibold leading-tight text-sky sm:text-3xl">{f.k}</div>
+          <div class="mt-1 text-[11px] leading-snug text-white/80 sm:mt-0 sm:text-sm">{f.v}</div>
         </div>
       ))}
     </div>

@@ -23,7 +23,7 @@ export default function AnimatedHero() {
   const w = words[i];
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-[calc(100svh-7rem)] max-w-7xl flex-col justify-center px-5 pb-36 pt-20 text-white">
+    <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-5 pb-8 pt-9 text-white md:min-h-[calc(100svh-7rem)] md:pb-36 md:pt-20">
       <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="eyebrow !text-sky">
         Chiropractors in Newark, DE
       </motion.p>
