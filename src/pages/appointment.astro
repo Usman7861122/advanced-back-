@@ -21,16 +21,25 @@ const bookingSrc = `https://api.ironhealthsolutions.com/widget/booking/${booking
 >
   <section class="bg-mist py-16 sm:py-20">
     <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1fr_20rem]">
-      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-sm sm:p-4">
-        <iframe
-          src={bookingSrc}
-          id={`${bookingId}_booking`}
-          title="Book a new patient appointment"
-          style="width:100%;min-height:800px;border:none;overflow:hidden"
-          scrolling="no"
-          loading="lazy"
-        ></iframe>
-        <noscript><p class="p-6">Online booking needs JavaScript. Please call <a class="font-semibold text-brand" href={site.phoneHref}>{site.phone}</a> to book.</p></noscript>
+      <div class="min-w-0">
+        <div id="booking" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-1 shadow-sm sm:p-4">
+          <!-- No lazy loading: some phone browsers never start a lazy iframe, or size it wrong. -->
+          <iframe
+            src={bookingSrc}
+            id={`${bookingId}_booking`}
+            title="Book a new patient appointment"
+            class="block w-full scroll-mt-28 border-0"
+            style="width:100%;min-height:900px;border:none;overflow:hidden"
+            scrolling="no"
+            allow="clipboard-write"
+          ></iframe>
+          <noscript><p class="p-6">Online booking needs JavaScript. Please call <a class="font-semibold text-brand" href={site.phoneHref}>{site.phone}</a> to book.</p></noscript>
+        </div>
+        <p class="mt-4 px-2 text-center text-sm text-slate-600">
+          Calendar not loading on your phone?
+          <a class="font-semibold text-brand underline underline-offset-4" href={bookingSrc} target="_blank" rel="noopener">Open the booking page on its own</a>
+          or call <a class="font-semibold text-brand underline underline-offset-4" href={site.phoneHref}>{site.phone}</a>.
+        </p>
       </div>
 
       <aside class="grid content-start gap-5">
