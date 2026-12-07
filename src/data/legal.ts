@@ -113,7 +113,7 @@ export const legalPages: LegalPage[] = [
       { h: 'Your choices', p: ['When you first visit, a small banner lets you accept all, reject all, or customize. You can change your choices at any time with the button below. Rejecting non-essential cookies does not stop you from reading the site or booking a visit.'], cookieButton: true },
       { h: 'What we use', ul: [
         'Necessary: remembers your cookie choice (stored in your browser as “abnp-consent” for up to 180 days). The site cannot work properly without it.',
-        'Chat and helpers: loads our chat window from LeadConnector so you can message the front desk. It loads only if you allow it.',
+        'Chat: our chat window is provided by LeadConnector so you can message the front desk. It loads on every page and may set its own cookies when you use it.',
         'Analytics and marketing: this site does not currently use them. If we add them later, they will stay off until you allow them.',
       ] },
       { h: 'Third-party content', p: [
